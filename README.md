@@ -1,7 +1,9 @@
 # OpenBook
 
-Dawn Studio founding project — initialized landing page.
+**[繁體中文](README.md) | [English](README.en.md)**
 
-Live: https://openbook.dawnstudio.app/
+Dawn Studio 創始項目，landing page 已初始化。
 
-Status: Founding — initialized, first release in preparation.
+網站：https://openbook.dawnstudio.app/
+
+狀態：創始階段，已初始化，首個 release 籌備中。
