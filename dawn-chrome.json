@@ -25,6 +25,7 @@
     ]
   },
   "pages": [
-    "index.html"
+    "index.html",
+    "the-secret.html"
   ]
 }

@@ -7,10 +7,14 @@
     "/",
     "/404",
     "/dawn-chrome.json",
+    "/episode.js",
     "/favicon.svg",
     "/icon-192.png",
+    "/lang.js",
+    "/og-the-secret.png",
     "/og.png",
     "/robots.txt",
-    "/sitemap.xml"
+    "/sitemap.xml",
+    "/the-secret"
   ]
 }

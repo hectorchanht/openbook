@@ -24,8 +24,9 @@ function loadLang() {
   const texts = [...page.matchAll(/<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => el({ 'data-i18n': m[2] }, decode(m[3])));
   const buttons = [...page.matchAll(/<button\b[^>]*\bdata-lang="([^"]+)"/g)].map((m) => el({ 'data-lang': m[1] }));
   const original = texts.map((t) => t.textContent);
-  const document = { documentElement: { lang: 'en' }, querySelectorAll: (q) => ({ '[data-i18n]': texts, '[data-lang]': buttons })[q] };
-  const I18N = vm.runInNewContext(`${langSrc}\n;I18N`, { document });
+  const document = { documentElement: { lang: 'en' }, querySelectorAll: (q) => ({ '[data-i18n]': texts, '[data-lang]': buttons })[q] ?? [] };
+  const window = { document, URL, URLSearchParams, location: new URL('https://openbook.dawnstudio.app/'), history: { replaceState() {} } };
+  const I18N = vm.runInNewContext(`${fs.readFileSync(new URL('../lang.js', import.meta.url), 'utf8')}\n;var OpenBookLang = window.OpenBookLang;${langSrc}\n;I18N`, { window, document, URL, URLSearchParams });
   return { texts, buttons, original, document, I18N, press: (l) => buttons.find((b) => b.attrs['data-lang'] === l).click() };
 }
 

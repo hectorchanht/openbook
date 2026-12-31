@@ -73,7 +73,7 @@ test('HEAD on a denied path is a 404 with no body', async () => {
 
 test('every allowlisted path has a file behind it', () => {
   for (const p of routes.exclude) {
-    const file = p === '/' ? 'index.html' : p === '/404' ? '404.html' : p.slice(1);
+    const file = p === '/' ? 'index.html' : /\.\w+$/.test(p) ? p.slice(1) : `${p.slice(1)}.html`;
     assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), `${p} -> ${file}`);
   }
 });
