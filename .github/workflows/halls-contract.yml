@@ -1,0 +1,23 @@
+# /the-secret links to three OpenMetaphysics lessons and reads their titles and questions live. This run reads the
+# real lessons.json with the page's own reader (halls.js) and turns red when it drifts. Kept out of test.yml:
+# another site being down must not stop OpenBook from shipping.
+name: halls-contract
+on:
+  schedule:
+    - cron: '50 6 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['halls.js', 'the-secret.html', 'tests/halls.test.mjs', '.github/workflows/halls-contract.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test tests/halls.test.mjs
+        env:
+          HALLS_LIVE: '1'
