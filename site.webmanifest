@@ -1,0 +1,29 @@
+{
+  "name": "OpenBook",
+  "short_name": "OpenBook",
+  "description": "OpenBook is the school's library arm: every book becomes absorbable — distillation, story, play and a reminding layer, until the reader can know it, use it, and live it. 大書無畏： the thicker and more intimidating the classic, the higher its priority.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0a0a0b",
+  "background_color": "#0a0a0b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
